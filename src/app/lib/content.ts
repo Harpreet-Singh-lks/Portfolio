@@ -59,8 +59,8 @@ export const sections: SectionLink[] = [
 export const profile: Profile = {
   name: 'Harpreet',
   fullName: 'Harpreet Singh',
-  role: 'Backend Developer',
-  tagline: 'Distributed Systems · AI Agents · Web3',
+  role: 'AI & Backend Engineer',
+  tagline: 'LLM Agents · RAG · Distributed Systems',
   bio: 'I build reliable backend systems and AI-powered products, from architecture to production.',
   openTo: 'Open to backend & AI roles',
   email: 'Harpreetwork57@gmail.com', // from resume; the old site used preetsinghlks@gmail.com
@@ -93,12 +93,15 @@ export const experience: ExperienceItem[] = [
     company: 'Elara',
     period: 'Nov 2025 – Present',
     bullets: [
-      'Co-built the backend of joinelara.com, an AI fashion assistant with 3,000+ customers: a NestJS/TypeScript API on MongoDB and Redis, deployed on GCP with custom domains.',
-      'Designed the AI agent pipeline (intent decision-making, cross-site product search) and cut response latency from 2 min to 30s while improving answer quality.',
-      'Built virtual try-on, price tracking, a custom web scraper and Chrome extensions.',
-      'Implemented subscriptions with Dodo Payments, including webhooks and plan-based credit grants.',
+      'Built and maintained backend services for an AI-powered fashion assistant serving 3,000+ customers using NestJS, TypeScript, MongoDB and Redis, deployed on GCP.',
+      'Designed a multi-stage LLM agent pipeline for intent classification, slot collection, hybrid product retrieval (pgvector + structured filters), LLM evaluation and output validation.',
+      'Reduced query latency by 65% (20s to 4–7s) and token usage by 67% through prompt and retrieval pipeline optimization.',
+      'Built an automated Shopify catalog ingestion pipeline with Gemini Vision enrichment, OpenAI embeddings, HNSW indexing and real-time synchronization through webhooks.',
+      'Resolved concurrency deadlocks involving five concurrent webhook handlers through batched database writes.',
+      'Developed virtual try-on, price tracking, custom web scraping and Chrome extension integrations.',
+      'Built the billing system on Dodo Payments end to end: subscriptions, webhook lifecycle processing, mid-cycle plan upgrades, cancellations, usage-based overage charging and plan-based credit allocation.',
     ],
-    tags: ['NestJS', 'TypeScript', 'MongoDB', 'Redis', 'Dodo Payments', 'Gemini', 'OpenAI', 'GCP'],
+    tags: ['NestJS', 'TypeScript', 'MongoDB', 'Redis', 'RAG', 'pgvector', 'Dodo Payments', 'GCP'],
   },
   {
     role: 'Software Developer (Intern)',
@@ -141,8 +144,8 @@ export const projects: GridProject[] = [
     title: 'Elara',
     subtitle: 'AI FASHION ASSISTANT · WORK',
     description:
-      'Co-built the backend: a NestJS agent pipeline, virtual try-on, price tracking, and subscriptions with Dodo Payments. 3,000+ customers.',
-    tags: ['NestJS', 'MongoDB', 'Redis', 'GCP'],
+      'Co-built the backend: an LLM agent pipeline with RAG retrieval, virtual try-on, price tracking, and end-to-end billing with Dodo Payments. 3,000+ customers.',
+    tags: ['NestJS', 'MongoDB', 'Redis', 'RAG', 'GCP'],
     links: [{ label: 'Live', href: 'https://joinelara.com' }],
   },
   {
@@ -174,10 +177,14 @@ export const projects: GridProject[] = [
 export const skillGroups: SkillGroup[] = [
   { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'C++', 'Solidity', 'Rust'] },
   {
-    label: 'Backend & AI',
-    items: ['NestJS', 'Node.js', 'Express.js', 'FastAPI', 'PostgreSQL', 'pgvector', 'TypeORM', 'LangGraph', 'LangChain', 'RAG'],
+    label: 'Backend & Databases',
+    items: ['Node.js', 'NestJS', 'Express.js', 'FastAPI', 'REST APIs', 'Webhooks', 'PostgreSQL', 'MongoDB', 'Redis', 'TypeORM'],
   },
-  { label: 'Web3', items: ['Foundry', 'Hardhat', 'ethers.js', 'Zero-Knowledge Proofs'] },
+  {
+    label: 'AI & LLM Engineering',
+    items: ['RAG', 'LLM Agents', 'LangGraph', 'LangChain', 'Prompt Engineering', 'Embeddings', 'pgvector', 'HNSW', 'Gemini', 'OpenAI', 'LLM Evaluation'],
+  },
+  { label: 'Blockchain', items: ['Ethereum', 'Foundry', 'Hardhat', 'ethers.js', 'Zero-Knowledge Proofs'] },
   { label: 'Infra & Payments', items: ['GCP', 'Docker', 'CI/CD', 'Stripe Connect', 'Dodo Payments'] },
 ];
 

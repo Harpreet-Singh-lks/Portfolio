@@ -20,8 +20,13 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: 'Harpreet Singh — Portfolio',
-  description: 'Backend developer building AI agents, payments and onchain products.',
+  title: 'Harpreet Singh | AI & Backend Engineer',
+  description: 'AI and backend engineer building LLM agents, RAG pipelines, payments and onchain products.',
+  openGraph: {
+    title: 'Harpreet Singh | AI & Backend Engineer',
+    description: 'AI and backend engineer building LLM agents, RAG pipelines, payments and onchain products.',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
