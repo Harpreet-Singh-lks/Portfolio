@@ -12,7 +12,8 @@ export default function AboutCard() {
         <div className="flex w-full md:min-h-[calc(100vh-4rem)] flex-col justify-center rounded-md bg-rust p-6 sm:p-8 md:p-12">
           <div className="max-w-md space-y-5 text-[17px] leading-[1.8] text-white/90">
             {about.paragraphs.map((segments, i) => (
-              <p key={i}>
+              <ScrollFadeIn key={i} delay={0.15 + i * 0.12}>
+              <p>
                 {segments.map((seg, j) =>
                   typeof seg === 'string' ? (
                     seg
@@ -33,6 +34,7 @@ export default function AboutCard() {
                   ),
                 )}
               </p>
+              </ScrollFadeIn>
             ))}
           </div>
         </div>

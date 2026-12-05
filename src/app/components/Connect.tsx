@@ -9,9 +9,13 @@ export default function Connect() {
     <section id="connect" className="flex flex-col md:min-h-screen justify-center px-6 pb-16 pt-8 md:px-12 md:pt-24 lg:px-16">
       <ScrollFadeIn>
         <h2 className="font-display text-[40px] tracking-[-0.02em] text-white">Let&apos;s Connect</h2>
+      </ScrollFadeIn>
+      <ScrollFadeIn delay={0.1}>
         <a href={`mailto:${profile.email}`} className="mt-4 block break-all text-2xl tracking-[-0.02em] text-white md:text-[32px] hover:text-ember">
           {profile.email}
         </a>
+      </ScrollFadeIn>
+      <ScrollFadeIn delay={0.2}>
         <div className="mt-5 flex gap-3">
           {socials
             .filter((s) => s.href)
@@ -31,6 +35,8 @@ export default function Connect() {
               );
             })}
         </div>
+      </ScrollFadeIn>
+      <ScrollFadeIn delay={0.3}>
         <p className="mt-10 text-[13px] tracking-[0.08em] text-neutral-500">
           © {new Date().getFullYear()} {profile.fullName}. All rights reserved.
         </p>

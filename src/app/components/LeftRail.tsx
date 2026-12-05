@@ -43,7 +43,7 @@ export default function LeftRail() {
   return (
     <>
       {/* Desktop rail */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-1/3 border-r-2 border-ember bg-gradient-to-r from-ink to-[#1a0f0b] md:block">
+      <aside className="animate-fadeIn fixed inset-y-0 left-0 z-40 hidden w-1/3 border-r-2 border-ember bg-gradient-to-r from-ink to-[#1a0f0b] md:block">
         <nav aria-label="Sections" className="absolute left-6 top-1/2 flex -translate-y-1/2 flex-col gap-3.5">
           {sections.map((s) => (
             <a
@@ -90,7 +90,7 @@ export default function LeftRail() {
       </aside>
 
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-ink/90 px-4 py-3 backdrop-blur md:hidden">
+      <header className="animate-fadeIn sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-ink/90 px-4 py-3 backdrop-blur md:hidden">
         <Link href="/" className="font-display text-2xl text-ember">
           Portfolio
         </Link>

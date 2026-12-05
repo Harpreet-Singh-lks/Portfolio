@@ -1,46 +1,30 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 
 interface Props {
   children: React.ReactNode;
   delay?: number;
   className?: string;
+  /** Element to render. Use "li" when the item sits directly inside a list. */
+  as?: 'div' | 'li';
 }
 
-export const ScrollFadeIn = ({ children, delay = 0, className = '' }: Props) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isInView, setIsInView] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setIsInView(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
+// Fades and lifts its children into view the first time they enter the viewport.
+// Items already on screen at load (like the hero) animate immediately. Honors the
+// user's reduced-motion setting through <MotionProvider />.
+export const ScrollFadeIn = ({ children, delay = 0, className = '', as = 'div' }: Props) => {
+  const Tag = as === 'li' ? motion.li : motion.div;
   return (
-    <motion.div
-      ref={ref}
+    <Tag
       initial={{ opacity: 0, y: 20 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-      transition={{ duration: 0.6, delay }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.6, delay, ease: 'easeOut' }}
       className={className}
     >
       {children}
-    </motion.div>
+    </Tag>
   );
 };

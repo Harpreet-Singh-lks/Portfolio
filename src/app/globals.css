@@ -133,6 +133,7 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .animate-fadeIn { animation: none; }
 }
 
 /* Typography for rendered markdown blog posts */

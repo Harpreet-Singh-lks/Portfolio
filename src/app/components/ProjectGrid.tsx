@@ -1,12 +1,14 @@
 import { ExternalLink } from 'lucide-react';
 import type { GridProject } from '@/app/lib/content';
+import { ScrollFadeIn } from './ScrollFadeIn';
 
 export default function ProjectGrid({ items }: { items: GridProject[] }) {
   if (items.length === 0) return null;
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-      {items.map((p) => (
-        <article key={p.title} className="rounded-md border border-white/10 bg-white/[0.03] p-4">
+      {items.map((p, i) => (
+        <ScrollFadeIn key={p.title} delay={(i % 3) * 0.1} className="h-full">
+        <article className="h-full rounded-md border border-white/10 bg-white/[0.03] p-4">
           <h4 className="break-words font-display text-2xl font-bold tracking-[-0.02em] text-white">{p.title}</h4>
           <p className="mt-1 text-xs font-semibold uppercase tracking-[0.08em] text-ember">{p.subtitle}</p>
           <p className="mt-2 text-sm leading-[1.6] text-neutral-400">{p.description}</p>
@@ -33,6 +35,7 @@ export default function ProjectGrid({ items }: { items: GridProject[] }) {
             </div>
           )}
         </article>
+        </ScrollFadeIn>
       ))}
     </div>
   );
